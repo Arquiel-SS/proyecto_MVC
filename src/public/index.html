@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>World DB Viewer</title>
+</head>
+<body>
+    <button data-table="country">Países</button>
+    <button data-table="city">Ciudades</button>
+    <button data-table="countrylanguage">Idiomas</button>
+
+    <div id="results"></div>
+
+    <script>
+    const buttons = document.querySelectorAll('button[data-table]');
+    const resultsDiv = document.getElementById('results');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const table = btn.dataset.table;
+
+            fetch(`/table/${table}`)
+            .then(res => res.json())
+            .then(data => {
+                resultsDiv.innerHTML = JSON.stringify(data, null, 2);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
