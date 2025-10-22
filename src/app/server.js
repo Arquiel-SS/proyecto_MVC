@@ -1,41 +1,24 @@
-const pool = require('../../utils/pool');
-const express = require('express');
+const express = require("express");
+const path = require("path");
+const tableRoutes = require("./routes/tableRoutes");
 
 const app = express();
-const port = 3000;
+const PORT = 3000;
 
-app.use(express.static('src/public'));
+app.use(express.json());
 
-app.get('/', (req, res) => {
-    res.sendFile(__dirname + '/public/index.html');
+// Rutas API
+app.use("/table", tableRoutes);
 
+// Servir archivos estáticos (CSS, JS, imágenes)
+app.use(express.static(path.join(__dirname, "../../public")));
+
+// Ruta principal
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "../../public/index.html"));
 });
 
-app.get('/table/:table', async (req, res) => {
-    const { table } = req.params;
-    let conn;
-
-    // Validación simple: evita inyección SQL
-    const allowedTables = ['country', 'city', 'countrylanguage'];
-    if (!allowedTables.includes(table)) {
-        return res.status(400).send('Tabla no permitida');
-    }
-
-    try {
-        conn = await pool.getConnection();
-        const rows = await conn.query(`SELECT * FROM ${table} LIMIT 100`);
-        res.json(rows);
-    } catch (err) {
-        console.error(err);
-        res.status(500).send('Error al conectar con la base de datos');
-    } finally {
-        if (conn) conn.release();
-    }
-});
-
-app.use(express.static('src/public'));
-
-app.listen(port, () => {
-    console.log(`Servidor escuchando en http://localhost:${port}`);
-
+app.listen(PORT, () => {
+    console.log(`Servidor escuchando en http://localhost:${PORT}`);
+    
 });

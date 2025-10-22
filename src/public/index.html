@@ -5,11 +5,13 @@
     <title>World DB Viewer</title>
 </head>
 <body>
+    <h1>World DB Viewer</h1>
+
     <button data-table="country">Países</button>
     <button data-table="city">Ciudades</button>
     <button data-table="countrylanguage">Idiomas</button>
 
-    <div id="results"></div>
+    <pre id="results"></pre>
 
     <script>
     const buttons = document.querySelectorAll('button[data-table]');
@@ -20,10 +22,13 @@
             const table = btn.dataset.table;
 
             fetch(`/table/${table}`)
-            .then(res => res.json())
-            .then(data => {
-                resultsDiv.innerHTML = JSON.stringify(data, null, 2);
-            });
+                .then(res => res.json())
+                .then(data => {
+                    resultsDiv.textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(err => {
+                    resultsDiv.textContent = "Error al obtener los datos: " + err;
+                });
         });
     });
     </script>
