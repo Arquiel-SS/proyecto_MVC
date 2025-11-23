@@ -13,7 +13,6 @@ async function getTable(req, res) {
             return res.status(400).json({ error: "Tabla no permitida" });
         }
 
-        // ⚠ Usar backticks para nombres de tabla
         const rows = await conn.query(`SELECT * FROM \`${table}\` LIMIT 100`);
         res.json(rows);
 
